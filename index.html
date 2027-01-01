@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>King Bob</title>
+<meta name="description" content="King Bob is a graphic designer making posters and social campaigns for sports, student and community groups.">
+<meta property="og:title" content="King Bob, graphic designer">
+<meta property="og:description" content="Posters and social campaigns for sports, student and community groups.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1a0508;--soft:#75666a;--red:#8d0f1e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,figure{margin:0}
+h2{font-weight:500;font-size:clamp(32px,4vw,52px);line-height:1.02;letter-spacing:-.035em}
+p{max-width:44ch;text-wrap:pretty}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:5px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.wrap{max-width:1500px;margin:auto;padding-inline:max(4vw,18px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{position:relative;height:250svh;background:#0d0203;color:#fff}
+.pin{position:sticky;top:0;height:100svh;min-height:480px;overflow:clip;touch-action:pan-y;background:radial-gradient(75% 60% at 50% 42%,#6b141f,#2c060b 58%,#0d0203)}
+.pin::before{content:"";position:absolute;inset:76% 0 0;background:linear-gradient(#3d0d10,#0d0203)}
+nav{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;gap:20px;padding:14px max(4vw,18px)}
+nav span{display:flex;gap:clamp(18px,3vw,36px)}
+nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:500;text-decoration:none}
+nav a:hover{text-decoration:underline}
+#horn{width:44px;height:44px;display:grid;place-items:center;margin-right:-8px}
+#horn svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#horn[aria-pressed=true] .off,#horn[aria-pressed=false] .on{display:none}
+.stage :focus-visible{outline-color:#fff}
+.stage h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cast{--w:min(max(25vw,270px),50svh);position:absolute;left:calc(50% - var(--w)/2);top:calc(45% - var(--w)*.625);width:var(--w);height:calc(var(--w)*1.25);perspective:1400px}
+.cast button{--n:max(var(--i),-1*var(--i));position:absolute;inset:0;width:100%;z-index:calc(3 - var(--n));transform:translate(calc(var(--i)*86%),calc(var(--n)*4% + (1 - var(--p,0))*(8% + var(--n)*9%))) rotateY(calc(var(--i)*-13deg)) scale(calc(1 - var(--n)*.12));-webkit-box-reflect:below 6px linear-gradient(transparent 82%,#0004)}
+.cast img{height:100%;object-fit:cover}
+.light{position:absolute;z-index:3;inset:0;pointer-events:none;background:radial-gradient(circle max(34vmin,330px) at var(--x,50%) var(--y,40%),#0000 35%,#0a0103a8)}
+.stage .say{opacity:calc(var(--p,1)*3 - 1.6);position:absolute;z-index:4;inset:auto 0 0;margin:auto;padding:0 18px clamp(22px,4.4svh,46px);max-width:32ch;text-align:center;font-size:clamp(20px,2.1vw,30px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+#cloth{position:absolute;z-index:4;inset:0;width:100%;height:100%;pointer-events:none;background:#4a0a11}
+#open{position:absolute;z-index:5;left:50%;bottom:21%;translate:-50%;min-height:48px;padding:0 24px;font-weight:500;background:#fff;color:var(--ink)}
+#open:hover{background:#f3dfe1}
+@media(max-aspect-ratio:8/10){.cast{--w:min(64vw,46svh)}.stage .say{padding:0 0 9svh;max-width:min(76vw,30ch);font-size:19px}#open{bottom:20%}}
+</style>
+<header class="stage" id="top">
+  <div class="pin" id="pin">
+    <nav aria-label="Main"><a href="#top">Graphic designer</a><span><button id="horn" aria-pressed="true" aria-label="Trumpet sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8 8 0 0 1 0 11.6"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button><a href="#work">Work</a><a href="#contact">Contact</a></span></nav>
+    <h1>King Bob</h1>
+    <div class="cast" id="cast"></div>
+    <div class="light" id="light"></div>
+    <p class="say">Posters and social campaigns for sports, student and community groups.</p>
+    <canvas id="cloth" aria-hidden="true"></canvas>
+    <button id="open">Open the robe</button>
+  </div>
+</header>
+<noscript><style>#cloth,#open{display:none}</style></noscript>
+
+<main id="work" style="padding-top:clamp(64px,9vw,150px)">
+<style>
+.hang{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,4.6vw,76px) clamp(12px,2vw,32px);padding-bottom:clamp(80px,12vw,200px)}
+.head{display:grid;gap:14px;align-content:start;align-self:start}
+.head p{color:var(--soft)}
+.hang button{display:block;width:100%}
+.hang button img{aspect-ratio:4/5;object-fit:cover;box-shadow:0 1px 2px #1a050830,0 18px 36px -14px #1a050859;transition:transform .3s,box-shadow .3s}
+@media(hover:hover){.hang button:hover img{transform:translateY(-6px);box-shadow:0 2px 3px #1a050830,0 34px 48px -18px #1a050866}}
+figcaption{padding-top:14px;font-size:15px;line-height:1.35;color:var(--soft)}
+.q{grid-column:span 3}
+.t{grid-column:span 4}
+.q.lo{margin-top:clamp(0px,6vw,96px)}
+.a1{grid-column:1/5}.a2{grid-column:5/10}.a3{grid-column:10/13;align-self:end}
+.b1{grid-column:8/13;grid-row:1}.b2{grid-column:1/7;grid-row:1/3}.b3{grid-column:8/11;grid-row:2;align-self:end}
+.c1{grid-column:1/5}.c3{grid-column:5/8;align-self:end}.c2{grid-column:8/13}
+@media(max-width:800px){
+  .hang{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+  .hang>*{grid-column:span 1;grid-row:auto;margin-top:0}
+  .hang>.q.lo{margin-top:0}
+  .hang>.head,.hang>.wide{grid-column:1/-1}
+  .head{padding-bottom:4px;order:-2}.a2,.b2,.c2{order:-1}
+}
+</style>
+
+<section class="wrap hang" id="nesa">
+  <div class="head a1"><h2>NESA Sports Hub</h2><p>Christmas and New Year</p></div>
+  <figure class="a2 wide"><button data-p="lap"></button></figure><figure class="a3"><button data-p="kit"></button></figure><figure class="q"><button data-p="xmas"></button></figure><figure class="q lo"><button data-p="lights"></button></figure><figure class="q"><button data-p="eve"></button></figure><figure class="q lo wide"><button data-p="xmasday"></button></figure>
+</section>
+
+<section class="wrap hang" id="girls">
+  <div class="head b1"><h2>Project Girls</h2><p>Christmas and New Year. The logo becomes part of the scene: stitched, painted, even wearing a wreath.</p></div>
+  <figure class="b2 wide"><button data-p="pgstitch"></button></figure><figure class="b3"><button data-p="joy"></button></figure><figure class="q"><button data-p="pg2027"></button></figure><figure class="q lo"><button data-p="pgwood"></button></figure><figure class="q"><button data-p="pgcard"></button></figure><figure class="q lo wide"><button data-p="pgsnow"></button></figure>
+</section>
+
+<style>
+.close{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:clamp(80px,12vw,200px)}
+.close img{aspect-ratio:1;object-fit:cover}
+@media(max-width:800px){.close{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="close">
+  <img src="img/d-stitch.webp" alt="Close-up: Project Girls logo stitched in white thread" loading="lazy" width="520" height="520"><img src="img/d-wreath.webp" alt="Close-up: logo wearing a wreath as an earring" loading="lazy" width="520" height="520"><img src="img/d-wood.webp" alt="Close-up: logo painted on timber" loading="lazy" width="520" height="520"><img src="img/d-glass.webp" alt="Close-up: logo printed on a red bauble" loading="lazy" width="520" height="520">
+</div>
+
+<section class="wrap hang" id="apex">
+  <div class="head c1"><h2>APEX’29</h2><p>Matriculation, Christmas and New Year, for an economics class</p></div>
+  <figure class="c3"><button data-p="steps"></button></figure><figure class="c2 wide"><button data-p="matches"></button></figure><figure class="q"><button data-p="matric2"></button></figure><figure class="q lo"><button data-p="matric"></button></figure><figure class="q"><button data-p="tag"></button></figure><figure class="q lo"><button data-p="apexnight"></button></figure><figure class="t"><button data-p="days"></button></figure><figure class="t"><button data-p="apexblue"></button></figure><figure class="t"><button data-p="apexred"></button></figure>
+</section>
+
+<style>
+.jum{background:#cbbfae;color:#0c3b2a}
+.jum .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px clamp(12px,2vw,32px);align-items:end;padding-block:clamp(64px,9vw,150px)}
+.jum .head{grid-column:1/6;align-self:end}.jum .head p{color:inherit}
+.jum figure{grid-column:6/12}
+.jum button{display:block;width:100%}
+.jum figcaption{display:none}
+.jum img{box-shadow:0 30px 60px -24px #3b2c1690}
+@media(max-width:800px){.jum .head,.jum figure{grid-column:1/-1}.jum .head{padding:0}}
+</style>
+<section class="jum" id="jummah"><div class="wrap">
+  <div class="head"><h2>Jummah Mubarak</h2><p>Friday greeting, 15 Rajab 1448</p></div>
+  <figure class=""><button data-p="jummah"></button></figure>
+</div></section>
+</main>
+
+<style>
+.end{position:relative;color:#fff;background:#5d0912;margin-top:clamp(56px,8vw,120px);overflow:clip}
+.end picture img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 0}
+.end .wrap{position:relative;display:grid;gap:22px;align-content:end;min-height:min(46vw,680px);padding-top:clamp(190px,20vw,320px);padding-bottom:28px}
+.end h2{font-size:clamp(36px,5.4vw,76px)}
+#links{display:flex;flex-wrap:wrap;gap:8px 30px;font-size:clamp(20px,2vw,26px)}
+#links a{min-height:44px;display:inline-flex;align-items:center}
+.base{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:clamp(28px,5vw,70px)}
+.base svg{display:block;width:clamp(110px,12vw,170px);height:auto}
+.end :focus-visible{outline-color:#fff}
+</style>
+<footer class="end" id="contact">
+  <picture><source media="(max-width:700px)" srcset="img/robe-end-m.webp"><img src="img/robe-end.webp" alt="" loading="lazy"></picture>
+  <div class="wrap">
+    <h2>Work with King Bob</h2>
+    <p id="note">Message me on WhatsApp.</p>
+    <div id="links"></div>
+    <div class="base"><a href="#top" aria-label="King Bob, back to top"><svg viewBox="0 0 4108 951" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M1541 331 1530 331 1500 356 1493 357 1381 265 1281 342 1271 346 1198 267 1190 266 1065 352 1060 361 1069 372 1075 372 1102 355 1110 354 1142 388 1148 400 1148 657 1145 664 1115 691 1115 699 1220 782 1231 779 1314 703 1313 695 1279 665 1275 655 1275 393 1277 386 1317 354 1322 354 1383 405 1393 418 1393 658 1389 666 1364 691 1363 698 1453 780 1460 783 1599 690 1602 680 1589 662 1581 663 1555 683 1548 684 1521 662 1505 642 1505 392 1507 385 1550 348 1549 341zM883 263 758 349 761 359 767 365 772 365 802 347 809 348 837 383 841 393 841 647 834 657 788 689 782 699 789 709 795 710 822 692 830 693 913 768 923 773 1052 684 1060 674 1047 662 1039 660 1007 681 996 684 965 653 963 352 889 263zM3496 258 3479 264 3287 374 3271 386 3270 637 3262 648 3223 681 3227 692 3239 699 3272 673 3281 672 3416 768 3429 764 3632 640 3637 633 3637 368 3631 360zM3402 334 3413 338 3507 401 3515 410 3516 685 3512 692 3505 691 3405 624 3398 614 3398 340zM2060 324 2052 324 2023 348 2012 351 1893 262 1881 258 1661 384 1661 671 1800 768 1810 765 1886 712 1895 711 1907 747 1927 786 1931 819 1921 843 1909 853 1893 857 1853 827 1816 812 1760 807 1721 813 1688 827 1645 862 1618 900 1614 909 1617 919 1627 922 1655 907 1674 902 1717 900 1745 907 1764 916 1781 928 1801 949 1807 950 1984 825 2031 796 2047 781 2054 764 2054 739 2032 689 2026 654 2026 382 2033 372 2070 342 2070 335zM1781 349 1789 351 1886 416 1894 425 1893 673 1889 677 1787 616 1777 604 1777 354zM905 45 896 48 812 122 815 131 891 216 900 213 984 138 980 129zM358 29 328 43 307 48 261 48 180 23 147 22 117 29 77 54 51 80 30 107 0 156 3 163 15 162 32 137 53 125 67 122 103 123 160 139 195 140 229 135 219 149 172 188 150 212 138 236 129 290 121 295 80 302 54 314 33 333 19 360 14 406 18 435 24 453 30 460 39 460 43 456 45 434 51 423 66 410 98 402 120 402 129 408 129 519 126 543 113 580 100 600 78 620 80 624 107 621 183 581 216 553 240 518 251 486 255 457 256 244 263 186 273 152 295 109 318 78 359 38zM2832 14 2797 26 2765 32 2715 31 2649 16 2597 14 2569 19 2539 30 2507 50 2478 77 2454 110 2444 129 2447 136 2462 134 2472 118 2489 103 2520 93 2565 95 2609 109 2653 115 2659 119 2654 126 2563 184 2539 207 2527 230 2523 252 2523 286 2517 294 2479 302 2448 315 2425 334 2406 366 2401 389 2401 417 2408 446 2419 461 2430 459 2437 428 2458 410 2478 404 2514 403 2523 411 2522 514 2515 574 2507 602 2498 619 2464 654 2472 673 2502 666 2557 639 2598 605 2624 571 2639 538 2648 495 2649 213 2654 183 2666 162 2687 141 2821 37 2833 22zM684 18 674 19 664 37 645 57 632 65 608 72 578 72 560 68 535 56 509 35 501 39 392 169 388 178 393 185 401 186 433 152 441 151 474 167 503 175 508 182 332 389 328 389 325 385 328 238 339 166 353 131 370 103 406 63 442 33 439 23 430 13 423 15 367 65 333 113 317 147 306 187 302 225 297 476 285 529 261 567 229 598 187 629 127 660 82 694 34 747 10 785 12 792 34 791 61 761 93 738 129 722 164 715 217 715 267 726 304 740 359 773 369 776 503 672 512 677 525 707 551 745 573 764 590 774 598 775 747 656 748 635 744 633 683 678 675 676 660 661 632 615 584 461 559 406 533 371 507 347 476 328 435 311 431 306 438 294 536 181 575 175 605 165 631 150 655 128 671 105 683 76 688 47 688 26zM340 410 357 411 397 428 422 449 448 488 466 527 501 647 499 655 478 672 468 674 430 648 368 622 320 613 262 613 259 610 261 604 287 578 309 541 320 498 324 429zM3862 6 3712 110 3699 122 3699 131 3703 135 3724 144 3739 158 3747 187 3747 646 3738 659 3687 691 3683 700 3690 709 3697 710 3727 692 3736 692 3875 776 3886 778 4105 652 4106 360 4033 288 4005 265 3887 341 3879 338 3878 10 3874 6zM3921 349 3928 350 3982 406 3986 415 3986 690 3981 696 3886 643 3878 630 3878 384 3885 372zM3006 2 2990 2 2910 36 2831 85 2768 137 2703 207 2700 213 2700 531 2695 568 2687 591 2672 616 2624 629 2595 641 2555 662 2519 687 2463 740 2422 798 2425 802 2444 799 2484 768 2523 748 2579 731 2612 726 2686 727 2742 736 2795 752 2843 773 3159 611 3175 600 3175 353 3120 313 3044 274 3048 266 3152 193 3159 183zM3046 547 3047 648 3041 655 2964 689 2900 645 2898 623 2903 612 3038 544zM3046 442 3047 506 3043 512 2908 580 2900 578 2898 518 2904 506 3038 439zM2899 349 2904 345 2913 347 2982 379 3021 403 3027 410 3026 414 2910 474 2902 475 2898 467zM2865 91 2869 91 2872 97 2872 625 2868 631 2814 616 2731 607 2732 601 2777 559 2797 535 2817 499 2824 478 2830 440 2830 162 2834 136 2840 121zM2903 86 2914 95 3031 235 3025 245 2905 333 2900 331 2898 324 2898 96z"/></svg></a><span>© 2027</span></div>
+  </div>
+</footer>
+<style>
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#22070b;color:#fff}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px max(3vw,14px)}
+.bar b{margin-right:auto;font-weight:600;line-height:1.3}
+.bar button{width:48px;height:48px;display:grid;place-items:center}
+.bar button:hover{background:#4a1a21}
+.bar svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.5}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-4px}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:0 14px 18px}
+.track img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 86px)}
+</style>
+<dialog id="view" aria-label="Poster viewer">
+  <div class="bar"><b id="cap" aria-live="polite"></b>
+    <button id="prev" aria-label="Previous poster"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button id="next" aria-label="Next poster"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    <button id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="track" id="track" tabindex="0"></div>
+</dialog>
+
+<script>
+{
+// Contact links shown at the bottom of the page: ['Text','link']
+const LINKS=[['WhatsApp 0909 652 6436','https://wa.me/2349096526436']];
+
+// id: [client, title, description of the poster]
+const P={
+lap:['NESA Sports Hub','New lap','2027 drawn as running track lanes with an orange sprinter'],
+kit:['NESA Sports Hub','Your 2027 kit is ready','Blue jersey numbered 27 on a hanger'],
+lights:['NESA Sports Hub','The lights are on','Blue and gold fireworks over a floodlit stadium'],
+eve:['NESA Sports Hub','Christmas Eve','Blue basketball bauble carrying the NESA logo'],
+xmas:['NESA Sports Hub','Merry Christmas','Five sports balls hanging as Christmas baubles'],
+xmasday:['NESA Sports Hub','Christmas Day','Sports baubles in snow between lit Christmas trees'],
+pgstitch:['Project Girls','Stitch by stitch','Logo and 2027 embroidered on purple satin in a hoop'],
+joy:['Project Girls','Dressed in joy','Red poster with a wreath as the logo’s earring'],
+pg2027:['Project Girls','Happy New Year','Gold 2027 numerals wrapped in ribbon on purple'],
+pgwood:['Project Girls','Merry Christmas, on timber','Logo painted on purple wood among baubles and pine'],
+pgcard:['Project Girls','Merry Christmas, the card','Purple card on a table of pine, baubles and toys'],
+pgsnow:['Project Girls','Next year, we go again','Red bauble with the logo resting in snow'],
+matches:['APEX’29','Borrow some of ours','A lit match passing its flame along a row of matches, some burnt out'],
+steps:['APEX’29','One step closer to ’29','Stacks of books rising from 2026 to 2029, topped with a graduation cap'],
+days:['APEX’29','365 new days','Desk calendar open at Friday 1 January 2027'],
+apexblue:['APEX’29','You’ve earned the rice','Navy bauble with the APEX’29 seal in snow'],
+matric:['APEX’29','Direct Entry. Direct Impact.','Matriculation greeting on a clipboard with a scroll and graduation cap'],
+matric2:['APEX’29','Happy Matriculation','Large navy lettering with a graduation cap and scroll'],
+apexred:['APEX’29','Eat first','Glossy red baubles in snow'],
+tag:['APEX’29','Seven questions before 2027','Gift tag listing a question for each day, 25 to 31 December'],
+apexnight:['APEX’29','Merry Christmas, Apex family','Glowing bauble on a tree against deep blue'],
+jummah:['Jummah Mubarak','15 Rajab 1448','Qur’an, prayer beads and lantern in latticed sunlight']};
+const ids=Object.keys(P),$=i=>document.getElementById(i);
+const pic=(k,sizes,lazy)=>`<img src="img/${k}-s.webp" srcset="img/${k}-s.webp 640w, img/${k}.webp 1280w" sizes="${sizes}" width="1280" height="1600" alt="${P[k][0]}: ${P[k][1]}. ${P[k][2]}."${lazy?' loading="lazy"':''}>`;
+
+for(const f of document.querySelectorAll('figure>[data-p]')){
+  const k=f.dataset.p,big=f.parentNode.matches('.wide,.jum figure');
+  f.innerHTML=pic(k,big?'(max-width:800px) 92vw, 45vw':'(max-width:800px) 46vw, 24vw',true);
+  f.insertAdjacentHTML('afterend',`<figcaption>${P[k][1]}</figcaption>`);
+}
+
+// The robe: two drapes drawn in thin strips, so they bunch into pleats as they part
+$('cast').innerHTML=[['joy',-2],['pgstitch',-1],['lap',0],['matches',1],['kit',2]]
+  .map(([k,i])=>`<button data-p="${k}" style="--i:${i}">${pic(k,'(max-aspect-ratio:8/10) 66vw, 27vw')}</button>`).join('');
+{
+const cv=$('cloth'),cx=cv.getContext('2d'),stage=$('top'),pin=$('pin'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N=110,PL=6,TAU=Math.PI*2;
+let img,src='',W=0,H=0,p=0,amp=0,at0=.5,busy=0,moving=0;
+const goal=()=>Math.min(1,Math.max(0,-stage.getBoundingClientRect().top/(pin.clientHeight*.95)));
+const paint=now=>{
+  cx.clearRect(0,0,W,H);if(!img)return;
+  const e=p*p*(3-2*p),sc=Math.max(W/img.width,H/img.height),sw=W/sc,ox=(img.width-sw)/2,oy=img.height-H/sc,half=W/2,w=half*(1-e*(W<H?.9:.84));
+  const xs=t=>w*(t+.8*e*Math.sin(TAU*PL*t)/(TAU*PL));
+  for(const side of[0,1])for(let i=0;i<N;i++){
+    const t=i/N,u=side?1-t/2:t/2,d=(u-at0)*5,rip=amp*Math.sin(d*5-now/130)*Math.exp(-d*d);
+    const a=xs(t)+rip*W*.012,b=xs(t+1/N)+rip*W*.012+1,ss=sw/2/N,lift=e*H*.05*t*t+rip*H*.004;
+    const dx=side?W-b:a;
+    cx.drawImage(img,side?ox+sw-(i+1)*ss:ox+i*ss,oy,ss,img.height-oy,dx,-lift,b-a,H);
+    const dark=e*(.30-.34*Math.cos(TAU*PL*t))+Math.max(0,rip)*.22;
+    if(dark>.01){cx.globalCompositeOperation='source-atop';cx.fillStyle=`rgba(18,0,3,${Math.min(.72,dark)})`;cx.fillRect(dx,0,b-a,H);cx.globalCompositeOperation='source-over'}
+  }
+  if(e>.01){cx.globalCompositeOperation='destination-over';
+    for(const side of[0,1]){const x=side?W-w:w,q=side?-1:1,g=cx.createLinearGradient(x,0,x+q*W*.07,0);g.addColorStop(0,'#000b');g.addColorStop(1,'#0000');cx.fillStyle=g;cx.fillRect(side?x-W*.07:x-2,0,W*.07+2,H)}
+    cx.globalCompositeOperation='source-over'}
+};
+const tick=now=>{
+  const g=goal(),d=g-p;p=still||Math.abs(d)<.0008?g:p+d*.16;amp*=.955;if(amp<.02)amp=0;
+  pin.style.setProperty('--p',p);
+  $('open').style.opacity=Math.max(0,1-p*7);$('open').style.visibility=p>.14?'hidden':'';
+  paint(now);
+  busy=p!==g||amp?requestAnimationFrame(tick):0};
+const wake=()=>{if(!busy)busy=requestAnimationFrame(tick)};
+const fit=()=>{
+  const r=Math.min(devicePixelRatio||1,1.75);W=cv.width=Math.round(pin.clientWidth*r);H=cv.height=Math.round(pin.clientHeight*r);
+  const f='img/robe'+(W/H<.8?'-m':W/H<1.45?'-t':'')+'.webp';
+  if(f!==src){src=f;const m=new Image;m.onload=()=>{if(src===f){img=m;cv.style.background='none';wake()}};m.src=f}
+  wake()};
+const sized=new ResizeObserver(fit);sized.observe(pin);
+addEventListener('scroll',()=>{if(stage.getBoundingClientRect().bottom>-200)wake()},{passive:true});
+pin.addEventListener('pointermove',e=>{if(e.target.closest('nav'))return;
+  const b=pin.getBoundingClientRect(),x=(e.clientX-b.left)/b.width;
+  $('light').style.setProperty('--x',x*100+'%');$('light').style.setProperty('--y',(e.clientY-b.top)/b.height*100+'%');
+  if(!still&&p<.9){at0=x;amp=Math.min(1,amp+Math.abs(e.movementX||2)*.03);wake()}});
+const halt=()=>{moving=0};for(const t of['wheel','touchstart','keydown'])addEventListener(t,halt,{passive:true});
+// An original fanfare sounds as the robe opens. Browsers only allow it after a tap, click or key press.
+const horn=$('horn'),tune=new Audio('audio/fanfare.mp3');tune.preload='auto';tune.volume=.8;
+let sound=true,shut=true;
+try{sound=localStorage.getItem('kb-sound')!=='off'}catch{}
+const show=()=>horn.setAttribute('aria-pressed',sound);show();
+const blow=()=>{if(sound&&tune.paused){tune.currentTime=0;tune.play().catch(()=>{})}};
+horn.onclick=()=>{sound=!sound;show();try{localStorage.setItem('kb-sound',sound?'on':'off')}catch{}if(sound)blow();else tune.pause()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tune.pause()});
+const cue=()=>{if(p<.03)shut=true;else if(shut&&p>.12){shut=false;blow()}};
+addEventListener('scroll',cue,{passive:true});
+const part=()=>{shut=false;blow();const from=scrollY,to=from+stage.getBoundingClientRect().top+pin.clientHeight*1.02,t0=performance.now(),id=moving=t0;
+  if(still)return scrollTo({top:to,behavior:'instant'});
+  const go=n=>{if(moving!==id)return;const k=Math.min(1,(n-t0)/1900),z=k<.5?4*k*k*k:1-(-2*k+2)**3/2;scrollTo({top:from+(to-from)*z,behavior:'instant'});if(k<1)requestAnimationFrame(go)};
+  requestAnimationFrame(go)};
+// While closed, a tap anywhere on the cloth opens it, not the posters behind it
+pin.addEventListener('click',e=>{if(e.target.closest('nav'))return;if(p<.55){e.stopPropagation();e.preventDefault();part()}},true);
+}
+
+const view=$('view'),track=$('track');
+let at=0;
+track.innerHTML=ids.map(k=>`<figure><img data-src="img/${k}.webp" width="1280" height="1600" alt="${P[k][2]}"></figure>`).join('');
+const show=i=>{at=i;$('cap').textContent=P[ids[i]][0]+': '+P[ids[i]][1];
+  $('prev').style.visibility=i?'':'hidden';$('next').style.visibility=i<ids.length-1?'':'hidden';
+  for(const j of[i,i+1,i-1]){const m=track.children[j]?.firstChild;if(m&&!m.src)m.src=m.dataset.src}};
+const go=(i,smooth)=>{if(i<0||i>=ids.length)return;show(i);
+  track.scrollTo({left:i*track.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})};
+let wait;
+track.addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==at&&ids[i])show(i)},90)});
+addEventListener('resize',()=>view.open&&go(at));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){view.showModal();document.documentElement.style.overflow='hidden';go(ids.indexOf(b.dataset.p))}});
+view.addEventListener('close',()=>document.documentElement.style.overflow='');
+view.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(at+d,true)}});
+$('prev').onclick=()=>go(at-1,true);$('next').onclick=()=>go(at+1,true);$('shut').onclick=()=>view.close();
+
+if(LINKS.length){
+  $('links').innerHTML=LINKS.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}
+}
+</script>
+</body>
+</html>
