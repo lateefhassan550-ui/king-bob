@@ -249,7 +249,8 @@ const sized=new ResizeObserver(fit);sized.observe(pin);
 addEventListener('scroll',()=>{if(stage.getBoundingClientRect().bottom>-200)wake()},{passive:true});
 pin.addEventListener('pointermove',e=>{if(e.target.closest('nav'))return;
   const b=pin.getBoundingClientRect(),x=(e.clientX-b.left)/b.width;
-  $('light').style.setProperty('--x',x*100+'%');$('light').style.setProperty('--y',(e.clientY-b.top)/b.height*100+'%');
+  // The spotlight stays on the centre poster until the robe is open
+  if(p>.9&&!moving)$('light').style.setProperty('--x',x*100+'%'),$('light').style.setProperty('--y',(e.clientY-b.top)/b.height*100+'%');
   if(!still&&p<.9){at0=x;amp=Math.min(1,amp+Math.abs(e.movementX||2)*.03);wake()}});
 const halt=()=>{moving=0};for(const t of['wheel','touchstart','keydown'])addEventListener(t,halt,{passive:true});
 // An original fanfare sounds as the robe opens. Browsers only allow it after a tap, click or key press.
@@ -262,9 +263,9 @@ horn.onclick=()=>{sound=!sound;show();try{localStorage.setItem('kb-sound',sound?
 document.addEventListener('visibilitychange',()=>{if(document.hidden)tune.pause()});
 const cue=()=>{if(p<.03)shut=true;else if(shut&&p>.12){shut=false;blow()}};
 addEventListener('scroll',cue,{passive:true});
-const part=()=>{shut=false;blow();const from=scrollY,to=from+stage.getBoundingClientRect().top+pin.clientHeight*1.02,t0=performance.now(),id=moving=t0;
+const part=()=>{shut=false;blow();$('light').style.removeProperty('--x');$('light').style.removeProperty('--y');const from=scrollY,to=from+stage.getBoundingClientRect().top+pin.clientHeight*1.02,t0=performance.now(),id=moving=t0;
   if(still)return scrollTo({top:to,behavior:'instant'});
-  const go=n=>{if(moving!==id)return;const k=Math.min(1,(n-t0)/1900),z=k<.5?4*k*k*k:1-(-2*k+2)**3/2;scrollTo({top:from+(to-from)*z,behavior:'instant'});if(k<1)requestAnimationFrame(go)};
+  const go=n=>{if(moving!==id)return;const k=Math.min(1,(n-t0)/1900),z=k<.5?4*k*k*k:1-(-2*k+2)**3/2;scrollTo({top:from+(to-from)*z,behavior:'instant'});if(k<1)requestAnimationFrame(go);else moving=0};
   requestAnimationFrame(go)};
 // While closed, a tap anywhere on the cloth opens it, not the posters behind it
 pin.addEventListener('click',e=>{if(e.target.closest('nav'))return;if(p<.55){e.stopPropagation();e.preventDefault();part()}},true);
